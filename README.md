@@ -6,9 +6,19 @@ A Mac app that shows what you would lose before you sell, return or erase your M
 
 It looks for unpushed code, files with no backup and forgotten keys, then gives you a list to work through. It never erases anything itself.
 
-**[See the website and try the demo](https://safe-to-wipe.vercel.app)**
+**[Download the app or try the demo](https://safe-to-wipe.vercel.app)**
 
-> **Beta (version 0.9).** There is no download yet, but you can [build it yourself](#build-the-app). Don't rely on it as your only check before erasing a Mac.
+> **Beta (version 0.9).** Don't rely on it as your only check before erasing a Mac.
+
+## Install it
+
+You need macOS 14 or later. It runs on Intel and Apple silicon Macs.
+
+1. [Download the zip](https://safe-to-wipe.vercel.app/download/Safe-to-Wipe-0.9.zip), open it, and move Safe to Wipe to your Applications folder.
+2. Open the app. macOS will say it can't be verified, because it isn't registered with Apple. Close the message without moving the app to the Trash.
+3. Go to System Settings → Privacy & Security, scroll down and click **Open Anyway**. You only need to do this once.
+
+Only do this for apps you trust. You can also [build it yourself](#build-the-app).
 
 ## What it checks
 
@@ -56,7 +66,7 @@ cd safe-to-wipe/SafeToWipe
 open "dist/Safe to Wipe.app"
 ```
 
-The build is for the type of Mac you build it on. It isn't signed with an Apple Developer ID, so macOS will block it if you send it to someone else.
+This builds for the type of Mac you're using. `./build-app.sh --release` builds for Intel and Apple silicon, and makes the zip used on the website.
 
 ### Command line version
 

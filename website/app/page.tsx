@@ -1,8 +1,8 @@
 import AppDemo, { VerdictIcon } from "@/components/AppDemo";
-import BetaButton from "@/components/BetaButton";
 import { Footer, Nav } from "@/components/Chrome";
+import DownloadButton from "@/components/DownloadButton";
 import { Icon, type IconName } from "@/components/Icon";
-import { betaUrl } from "@/lib/site";
+import { repoUrl, version } from "@/lib/site";
 import { BackupTable, CommitGraph, FolderBars, KeyList, LocalOnly, ReadyVisual, ScanVisual, SortVisual } from "@/components/Visuals";
 
 const steps = [
@@ -24,6 +24,7 @@ const questions = [
   ["Does a clear list mean nothing will be lost?", "It means nothing is left on the list. The app can’t open your backup disk or see inside every app, which is why it asks you to confirm those parts yourself."],
   ["Why does macOS ask for access to my folders?", "macOS protects folders such as Desktop and Documents. If you say no, they’re listed as not checked, so you know the scan is incomplete."],
   ["Why isn’t it on the Mac App Store?", "App Store apps are limited in which files they can see, and this app needs to look through your whole home folder."],
+  ["Why does macOS say the app can’t be verified?", "Apple only checks apps from developers who pay for its yearly program, and this beta isn’t part of it. The app’s code is public, so you can read it or build it yourself."],
   ["What does it cost?", "The beta is free."],
 ];
 
@@ -41,10 +42,10 @@ export default function Home() {
           <h1>Is your Mac safe to wipe?</h1>
           <p>Find unpushed code, files with no backup and forgotten keys before you sell, return or erase it.</p>
           <div className="actions">
-            {betaUrl && <BetaButton />}
-            <a className={betaUrl ? "btn-text" : "btn"} href="#how">See how it works{betaUrl && <Icon name="chevron" size={16} />}</a>
-            {!betaUrl && <BetaButton />}
+            <DownloadButton />
+            <a className="btn-text" href="#download">How to open it<Icon name="chevron" size={16} /></a>
           </div>
+          <p className="fine">Free beta {version} for macOS 14 or later, on Intel and Apple silicon</p>
         </div>
         <div className="block wall stage">
           <Swipe />
@@ -145,12 +146,18 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="block band wall join" id="beta">
+        <section className="block band wall join" id="download">
           <Swipe />
           <div className="glass">
-            <h2>Selling or returning a Mac soon?</h2>
-            <p>The beta is free, for macOS 14 or later. Your feedback decides what gets fixed first.</p>
-            <BetaButton />
+            <h2>Get the free beta</h2>
+            <p>macOS will block the app the first time, because it isn’t registered with Apple. You only need to allow it once.</p>
+            <DownloadButton />
+            <ol className="open-steps">
+              <li>Open the downloaded zip, then move Safe to Wipe to your Applications folder.</li>
+              <li>Open the app. When macOS says it can’t be verified, close the message. Don’t move the app to the Trash.</li>
+              <li>Go to System Settings → Privacy &amp; Security, scroll down and click <b>Open Anyway</b>.</li>
+            </ol>
+            <p className="fine">Only do this for apps you trust. You can <a href={repoUrl}>read this app’s code</a> or <a href={`${repoUrl}/issues`}>report a problem</a> on GitHub.</p>
           </div>
         </section>
       </main>
