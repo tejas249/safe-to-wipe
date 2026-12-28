@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe to Wipe: check your Mac before you erase it</title>
+<meta name="description" content="Find unpushed code, files with no backup and forgotten keys before you sell, return or erase your Mac.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <nav aria-label="Main">
+      <a class="brand" href="#"><img src="img/icon.png" alt="" width="40" height="40">Safe to Wipe</a>
+      <a class="link" href="#checks">What it checks</a>
+      <a class="link" href="#privacy">Privacy</a>
+      <a class="link" href="#faq">Questions</a>
+    </nav>
+    <div class="lead">
+      <h1>Is your Mac safe to wipe?</h1>
+      <p>Find unpushed code, files with no backup and forgotten keys before you sell, return or erase it.</p>
+      <a class="btn" href="#beta">Join the free beta</a>
+      <small>For macOS 14 or later</small>
+    </div>
+    <div class="window">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i>Safe to Wipe?</div>
+      <picture>
+        <source srcset="img/app-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="img/app-light.png" width="1960" height="1296" alt="The app showing “Don’t wipe yet, 7 places left to deal with”. The list includes a project that exists only on this Mac, 214 pictures with no backup, and an app with 12 unpushed commits. Shown with demo data.">
+      </picture>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="checks">
+  <div class="in">
+    <h2>What it looks for</h2>
+    <div class="look">
+      <div>
+        <h3>Code you never pushed</h3>
+        <p>Goes through every Git project in your home folder, including other branches and stashes.</p>
+        <p class="eg"><span class="dot"></span>recipe-app: 12 unpushed commits</p>
+      </div>
+      <div>
+        <h3>Files with no backup</h3>
+        <p>Uses iCloud, Time Machine and Dropbox to work out what’s backed up, then counts the rest in each folder.</p>
+        <p class="eg"><span class="dot"></span>Pictures: 214 files with no backup found</p>
+      </div>
+      <div>
+        <h3>Keys and saved logins</h3>
+        <p>Lists SSH keys, <code>.env</code> files and logins for tools like AWS and npm, so you can move or revoke them.</p>
+        <p class="eg"><span class="dot a"></span>client-website: .env</p>
+      </div>
+      <div>
+        <h3>Things only you can check</h3>
+        <p>Ends with a short checklist for what no scan can see, such as app licenses and account sign-outs.</p>
+        <p class="eg"><span class="dot a"></span>Paid apps: deactivate limited licenses</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band verdicts">
+  <div class="in">
+    <h2>One clear answer, updated as you go</h2>
+    <div class="steps">
+      <div>
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path fill="var(--red)" d="M19 3h22l16 16v22L41 57H19L3 41V19z"/><path stroke="var(--bg)" stroke-width="6" stroke-linecap="round" d="m21 21 18 18m0-18L21 39"/></svg>
+        <h3>Don’t wipe yet</h3>
+        <p class="soft">Something exists only on this Mac, as far as the scan can tell. The most serious items come first.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path fill="var(--amber)" stroke="var(--amber)" stroke-width="6" stroke-linejoin="round" d="M30 7 56 52H4z"/><path stroke="var(--bg)" stroke-width="6" stroke-linecap="round" d="M30 23v13m0 9v.1"/></svg>
+        <h3>Almost there</h3>
+        <p class="soft">Nothing obvious would be lost. Confirm your backups and keys, and tick them off.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="var(--ok)"/><path fill="none" stroke="var(--bg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="m18 31 9 9 16-19"/></svg>
+        <h3>Ready to wipe</h3>
+        <p class="soft">Everything on the list is dealt with, including the checks you did yourself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band privacy" id="privacy">
+  <div class="in split">
+    <div>
+      <h2>It only reads your files</h2>
+      <p class="soft">An app that reads your files has to earn your trust, so here is exactly what it does.</p>
+    </div>
+    <ul>
+      <li><b>Nothing leaves your Mac</b><span>There is no account, no tracking and no upload.</span></li>
+      <li><b>Nothing is changed or deleted</b><span>The scan only reads. You decide what to do with the results.</span></li>
+      <li><b>Secrets stay secret</b><span>Keys and passwords are listed by file name. Their contents are never shown or saved.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in split">
+    <div>
+      <h2>What it can’t see</h2>
+      <p class="soft">The app tells you this too, so a clear list never gives you false confidence.</p>
+    </div>
+    <ul class="limits">
+      <li>App data in your Library folder, such as Notes, Mail and browser data</li>
+      <li>Other user accounts, external drives and most hidden folders</li>
+      <li>Whether a backup disk still opens, or whether a cloud app has finished syncing</li>
+      <li>Backups it doesn’t know about, such as copies on a USB drive</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="in">
+    <h2>Questions</h2>
+    <div>
+      <details><summary>Does it erase my Mac?</summary><p>No. It only tells you what to save first. When you’re ready, you erase the Mac yourself in System Settings.</p></details>
+      <details><summary>Is it only for developers?</summary><p>No. The file and backup checks are useful to anyone. The code checks need Git, which comes with Apple’s free command line tools.</p></details>
+      <details><summary>Why does macOS ask for access to my folders?</summary><p>macOS protects folders such as Desktop and Documents. If you say no, those folders are listed as not checked. To read your last Time Machine date, the app also needs Full Disk Access, which is optional.</p></details>
+      <details><summary>Does it work with Google Drive?</summary><p>Partly. It recognizes Google Drive’s own folders, but not other folders you’ve told it to mirror. You can tick those off yourself.</p></details>
+      <details><summary>Why isn’t it on the Mac App Store?</summary><p>App Store apps are limited in which files they can see, and this app needs to look through your whole home folder.</p></details>
+      <details><summary>What does it cost?</summary><p>The beta is free.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band beta" id="beta">
+  <div class="in">
+    <h2>Selling or returning a Mac soon?</h2>
+    <p>The beta is small, and your feedback decides what gets fixed first.</p>
+    <span id="join"><span class="soon">Sign-ups open soon</span></span>
+  </div>
+</section>
+</main>
+
+<footer><div class="in"><span>Safe to Wipe</span><a href="privacy.html">Privacy policy</a></div></footer>
+<script src="config.js"></script>
+</body>
+</html>
